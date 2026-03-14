@@ -1,6 +1,11 @@
 <template>
   <div class="container">
-    <h2 class="page-title">管理员看板</h2>
+    <el-menu mode="horizontal" style="margin-bottom:20px">
+      <el-menu-item @click="$router.push('/admin')">数据概览</el-menu-item>
+      <el-menu-item @click="$router.push('/admin/trains')">列车管理</el-menu-item>
+      <el-menu-item @click="$router.push('/admin/schedules')">班次管理</el-menu-item>
+      <el-menu-item @click="$router.push('/admin/orders')">订单管理</el-menu-item>
+    </el-menu>
     <el-row :gutter="16" style="margin-bottom:24px">
       <el-col :span="6" v-for="stat in stats" :key="stat.label">
         <el-card shadow="hover" class="stat-card">
@@ -9,11 +14,6 @@
         </el-card>
       </el-col>
     </el-row>
-    <el-menu mode="horizontal" style="margin-bottom:20px">
-      <el-menu-item @click="$router.push('/admin')">数据概览</el-menu-item>
-      <el-menu-item @click="$router.push('/admin/trains')">列车管理</el-menu-item>
-      <el-menu-item @click="$router.push('/admin/schedules')">班次管理</el-menu-item>
-    </el-menu>
   </div>
 </template>
 

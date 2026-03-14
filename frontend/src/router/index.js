@@ -17,6 +17,7 @@ const routes = [
       { path: '', name: 'AdminDashboard', component: () => import('@/views/admin/Dashboard.vue') },
       { path: 'trains', name: 'AdminTrains', component: () => import('@/views/admin/TrainManage.vue') },
       { path: 'schedules', name: 'AdminSchedules', component: () => import('@/views/admin/ScheduleManage.vue') },
+      { path: 'orders', name: 'AdminOrders', component: () => import('@/views/admin/OrderManage.vue') },
     ]
   }
 ]

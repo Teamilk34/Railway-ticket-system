@@ -210,11 +210,10 @@ async function submitOrder() {
   if (selectedIds.value.length === 0) { ElMessage.warning('请至少选择一位乘客'); return }
   submitting.value = true
   try {
-    const tickets = selectedIds.value.map((passengerId, index) => {
+    const passengers = selectedIds.value.map((passengerId, index) => {
       const seatItem = selectedSeatItems.value[index]
       return {
         passenger_id: passengerId,
-        seat_type: ticketStore.selectedSeatType,
         ...(seatItem ? { seat_id: seatItem.id } : {}),
       }
     })
@@ -223,11 +222,12 @@ async function submitOrder() {
       schedule_id: train.value.schedule_id,
       from_station_id: ticketStore.searchParams.from_station_id,
       to_station_id: ticketStore.searchParams.to_station_id,
-      tickets,
+      seat_type: ticketStore.selectedSeatType,
+      passengers,
     })
     ElMessage.success('购票成功！')
     ticketStore.clear()
-    router.push({ name: 'OrderDetail', params: { id: result.order_id } })
+    router.push({ name: 'OrderDetail', params: { id: result.id } })
   } catch (e) {
     ElMessage.error('购票失败：' + e)
   } finally {

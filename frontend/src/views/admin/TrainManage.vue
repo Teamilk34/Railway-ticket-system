@@ -1,6 +1,12 @@
 <template>
   <div class="container">
     <h2 class="page-title">列车管理</h2>
+    <el-menu mode="horizontal" style="margin-bottom:20px">
+      <el-menu-item @click="$router.push('/admin')">数据概览</el-menu-item>
+      <el-menu-item @click="$router.push('/admin/trains')">列车管理</el-menu-item>
+      <el-menu-item @click="$router.push('/admin/schedules')">班次管理</el-menu-item>
+      <el-menu-item @click="$router.push('/admin/orders')">订单管理</el-menu-item>
+    </el-menu>
 
     <!-- 操作栏 -->
     <div class="toolbar">
